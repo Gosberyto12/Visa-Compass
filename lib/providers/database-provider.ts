@@ -164,7 +164,7 @@ export const databaseVisaProvider: VisaProvider = {
       processingInformation: uncertain ? null : data.processing_information,
       sources,
       lastVerifiedAt: checkedAt,
-      dataFreshness: reviewDue ? "stale" : "current",
+      dataFreshness: conflicted ? "unknown" : reviewDue ? "stale" : "current",
       limitations,
       confirmationRequired: reviewDue || conflicted,
       disclaimer:
