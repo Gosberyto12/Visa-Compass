@@ -70,7 +70,7 @@ select is(
   1,
   'user B can read their own trip'
 );
-throws_ok(
+select throws_ok(
   $$insert into public.saved_trips (
     user_id, origin_country_id, destination_country_id, travel_purpose,
     passport_type, departure_date, arrival_date
@@ -103,7 +103,7 @@ select is(
   0,
   'non-reviewers cannot publish visa rules'
 );
-lives_ok(
+select lives_ok(
   $$insert into public.saved_trips (
     user_id, origin_country_id, destination_country_id, travel_purpose,
     passport_type, arrival_date
@@ -115,7 +115,7 @@ lives_ok(
   )$$,
   'a free user can save one trip'
 );
-throws_ok(
+select throws_ok(
   $$insert into public.saved_trips (
     user_id, origin_country_id, destination_country_id, travel_purpose,
     passport_type, arrival_date
